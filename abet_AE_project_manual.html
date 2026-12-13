@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือรายวิชาโครงงานวิศวกรรมเกษตร (ABET Compliance - ฉบับสมบูรณ์)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --primary-light: #e8f5e9;
+            --secondary-color: #2e7d32;
+            --accent-color: #f57c00;
+            --info-color: #0277bd;
+            --info-light: #e1f5fe;
+            --text-dark: #212529;
+            --text-muted: #5a6268;
+            --border-color: #dee2e6;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            line-height: 1.65;
+            color: var(--text-dark);
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Layout & Navigation */
+        .wrapper {
+            display: flex;
+            max-width: 1320px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 290px;
+            background: #ffffff;
+            border-right: 1px solid var(--border-color);
+            padding: 25px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-list li {
+            margin-bottom: 7px;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.94rem;
+            display: block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-list a:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-sub {
+            padding-left: 18px;
+            font-size: 0.87rem !important;
+            color: var(--text-muted) !important;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            background: #ffffff;
+            padding: 40px 50px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.03);
+        }
+
+        /* Header Banner */
+        .doc-header {
+            background: linear-gradient(135deg, #1b5e20 0%, #388e3c 100%);
+            color: white;
+            padding: 35px 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .doc-header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .doc-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.85rem;
+            line-height: 1.3;
+        }
+
+        .doc-header p {
+            margin: 0;
+            opacity: 0.92;
+            font-size: 1.05rem;
+        }
+
+        /* Alert / Callout Boxes */
+        .callout {
+            background-color: var(--primary-light);
+            border-left: 5px solid var(--primary-color);
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 22px;
+        }
+
+        .callout-warning {
+            background-color: #fff8e1;
+            border-left-color: var(--accent-color);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+            display: block;
+            font-size: 1.05rem;
+        }
+
+        .callout-warning .callout-title {
+            color: #e65100;
+        }
+
+        /* Section Headings */
+        h2.part-title {
+            background-color: var(--bg-light);
+            border-left: 6px solid var(--primary-color);
+            padding: 12px 18px;
+            color: var(--primary-color);
+            font-size: 1.42rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        h3.chapter-title {
+            color: var(--secondary-color);
+            font-size: 1.24rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4.sub-title {
+            color: #343a40;
+            font-size: 1.06rem;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 22px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 0.84rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .new-tag {
+            display: inline-block;
+            background-color: #e1f5fe;
+            color: #0277bd;
+            font-size: 0.8rem;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-weight: 700;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        .mandatory-tag {
+            display: inline-block;
+            background-color: #ffebee;
+            color: #c62828;
+            font-size: 0.82rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.94rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 11px 13px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .checkbox-mock {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #555;
+            border-radius: 3px;
+            vertical-align: middle;
+            margin-right: 4px;
+            background: #fff;
+        }
+
+        .page-input-line {
+            display: inline-block;
+            width: 45px;
+            border-bottom: 1px dotted #555;
+        }
+
+        .other-input-line {
+            display: inline-block;
+            width: 88%;
+            border-bottom: 1px dotted #555;
+            margin-top: 6px;
+        }
+
+        /* Timeline Cards */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 20px 0 30px 0;
+        }
+
+        .timeline-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .timeline-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+        }
+
+        .timeline-card p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #495057;
+        }
+
+        /* Signature Box */
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .sig-box p {
+            margin: 12px 0;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-print {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background-color: #144517;
+        }
+
+        /* Responsive & Print Styles */
+        @media (max-width: 960px) {
+            .wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .main-content {
+                padding: 25px 20px;
+            }
+            .timeline-grid, .signature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .sidebar, .action-bar {
+                display: none !important;
+            }
+            .main-content {
+                padding: 0;
+                box-shadow: none;
+            }
+            .doc-header {
+                background: #1b5e20 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th {
+                background-color: #1b5e20 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <h3>สารบัญคู่มือโครงงาน</h3>
+        <ul class="nav-list">
+            <li><a href="#intro">วัตถุประสงค์และข้อกำหนด</a></li>
+            <li><a href="#milestones">ขั้นตอนการประเมิน 3 ระยะ</a></li>
+            <li><a href="#part1"><strong>ส่วนที่ 1: โครงสร้างรายงาน 5 บท</strong></a></li>
+            <li><a href="#front-matter" class="nav-sub">• ส่วนหน้า (Front Matter)</a></li>
+            <li><a href="#ch1" class="nav-sub">• บทที่ 1: บทนำและข้อจำกัด</a></li>
+            <li><a href="#ch2" class="nav-sub">• บทที่ 2: วรรณกรรมและมาตรฐาน</a></li>
+            <li><a href="#ch3" class="nav-sub">• บทที่ 3: การออกแบบทางวิศวกรรม</a></li>
+            <li><a href="#ch4" class="nav-sub">• บทที่ 4: การทดลองและสถิติ (บังคับ)</a></li>
+            <li><a href="#ch5" class="nav-sub">• บทที่ 5: สรุปผลและข้อเสนอแนะ</a></li>
+            <li><a href="#back-matter" class="nav-sub">• ส่วนท้ายและภาคผนวก</a></li>
+            <li><a href="#part2"><strong>ส่วนที่ 2: ABET Audit Checklist</strong></a></li>
+            <li><a href="#part3"><strong>ส่วนที่ 3: เกณฑ์การประเมิน (Rubric)</strong></a></li>
+            <li><a href="#part4"><strong>ส่วนที่ 4: แบบฟอร์มประเมินกรรมการ</strong></a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Document Content -->
+    <main class="main-content">
+        <div class="action-bar">
+            <button class="btn-print" onclick="window.print()">🖨️ พิมพ์คู่มือ / บันทึกเป็น PDF</button>
+        </div>
+
+        <header class="doc-header" id="intro">
+            <span class="badge">ABET COMPLIANCE GUIDE • AGRICULTURAL ENGINEERING</span>
+            <h1>คู่มือรายวิชาโครงงานวิศวกรรมเกษตร</h1>
+            <p>แนวทางการจัดทำเล่มรายงาน การบูรณาการองค์ความรู้ มาตรฐานทางวิศวกรรม และการประเมินผลตามเกณฑ์สากล (ABET)</p>
+        </header>
+
+        <div class="callout">
+            <span class="callout-title">วัตถุประสงค์ของคู่มือ</span>
+            คู่มือฉบับนี้จัดทำขึ้นเพื่อให้นิสิตใช้เป็นแนวทางในการจัดทำเล่มรายงานโครงงานวิศวกรรมเกษตรฉบับสมบูรณ์ รูปเล่มรายงานนี้ไม่ใช่เพียงรายงานสรุปผลการทำสิ่งประดิษฐ์ แต่ต้องเป็นเอกสารวิชาการที่สะท้อนถึง <strong>"กระบวนการออกแบบทางวิศวกรรม (Engineering Design Process)"</strong> ภายใต้ <strong>มาตรฐานทางวิศวกรรม (Engineering Standards)</strong> และ <strong>ข้อจำกัดที่สมจริง (Realistic Constraints)</strong> เพื่อรองรับการตรวจประกันคุณภาพการศึกษาระดับสากล (ABET)
+        </div>
+
+        <div class="callout callout-warning">
+            <span class="callout-title">ข้อกำหนดสำคัญในการเลือกหัวข้อบูรณาการ (โปรดอ่านก่อนเริ่มเขียน)</span>
+            เนื่องจากโครงงานวิศวกรรมเกษตรมีความหลากหลาย <strong>นิสิต "ไม่จำเป็น" ต้องเขียนเนื้อหาการคำนวณครบทุกหมวด (หมวด 1 ถึง 4)</strong> ให้พิจารณาเลือกบูรณาการเฉพาะหัวข้อและรายวิชาที่ <strong>เกี่ยวข้องโดยตรงกับธรรมชาติของโครงงานตนเอง</strong> อย่างลึกซึ้งและถูกต้อง (หากหัวข้อใดอยู่นอกเหนือจาก 4 หมวดหลัก สามารถระบุเพิ่มเติมในหมวด "อื่นๆ" ได้) <br>
+            ทั้งนี้ <strong>หมวดที่ 5 (มาตรฐานทางวิศวกรรมและข้อจำกัดการออกแบบ) และ หมวดที่ 7 (การวางแผนการทดลอง สถิติ และเศรษฐศาสตร์วิศวกรรม) เป็นหัวข้อบังคับที่ทุกโครงงานต้องมี</strong> เพื่อใช้ประเมินผลลัพธ์การเรียนรู้ตามเกณฑ์ ABET
+        </div>
+
+        <!-- MILESTONES -->
+        <h3 class="chapter-title" id="milestones">กรอบการประเมินผล 3 ระยะตลอดภาคการศึกษา (Milestone Assessment)</h3>
+        <p>เพื่อให้เกิดกระบวนการออกแบบทางวิศวกรรมที่สมบูรณ์ตามเกณฑ์ ABET Criterion 5 นิสิตจะได้รับการประเมินเป็น 3 ระยะ ดังนี้:</p>
+        <div class="timeline-grid">
+            <div class="timeline-card">
+                <h4>ระยะที่ 1: สอบหัวข้อ (Proposal)</h4>
+                <p><strong>ประเมินบทที่ 1–2 และ 3.1:</strong> ตรวจสอบความชัดเจนของโจทย์ปัญหา ตัวชี้วัดเชิงตัวเลข มาตรฐานวิศวกรรมที่เกี่ยวข้อง ข้อจำกัดการออกแบบ และยืนยันหัวข้อที่จะบูรณาการร่วมกับอาจารย์ที่ปรึกษา <em>(วัดผล SO 1, SO 2, SO 7)</em></p>
+            </div>
+            <div class="timeline-card">
+                <h4>ระยะที่ 2: สอบก้าวหน้า (Progress)</h4>
+                <p><strong>ประเมินบทที่ 3.2–3.3:</strong> ตรวจรายการคำนวณทางวิศวกรรม การเลือกใช้วัสดุ/อุปกรณ์ และแบบสั่งงานผลิต (Detail Drawings & BOM) <strong>ก่อนลงมือสร้างชิ้นงานจริง</strong> รวมถึงประเมินการทำงานเป็นทีม <em>(วัดผล SO 1, SO 2, SO 5)</em></p>
+            </div>
+            <div class="timeline-card">
+                <h4>ระยะที่ 3: สอบป้องกัน (Final)</h4>
+                <p><strong>ประเมินบทที่ 4–5 และเล่มสมบูรณ์:</strong> ทดสอบสมรรถนะต้นแบบจริง วิเคราะห์สถิติ (DOE) คำนวณจุดคุ้มทุน ตรวจคู่มือความปลอดภัย และรับรองเอกสาร ABET Audit Checklist <em>(วัดผล SO 2, SO 3, SO 4, SO 6)</em></p>
+            </div>
+        </div>
+
+        <!-- PART 1 -->
+        <h2 class="part-title" id="part1">ส่วนที่ 1: โครงสร้างเล่มรายงาน 5 บทมาตรฐาน และไกด์ไลน์การบูรณาการรายวิชา</h2>
+
+        <h3 class="chapter-title" id="front-matter">ส่วนหน้า (Front Matter)</h3>
+        <ul>
+            <li><strong>ปกนอก และ ปกใน:</strong> ระบุชื่อโครงงาน (ไทย-อังกฤษ) ชื่อนิสิต อาจารย์ที่ปรึกษา และภาควิชา</li>
+            <li><strong>บทคัดย่อ (Abstract):</strong> ทั้งภาษาไทยและภาษาอังกฤษ ต้องระบุปัญหา วัตถุประสงค์ วิธีการทดลอง และผลการทดสอบหลักพร้อมตัวเลขสำคัญให้กระชับ</li>
+            <li><strong>กิตติกรรมประกาศ (Acknowledgements)</strong></li>
+            <li><strong>สารบัญ สารบัญตาราง และสารบัญภาพ</strong></li>
+        </ul>
+
+        <h3 class="chapter-title" id="ch1">บทที่ 1: บทนำ (Introduction)</h3>
+        <ul>
+            <li><strong>1.1 ความเป็นมาและความสำคัญของปัญหา:</strong> อธิบายปัญหาทางการเกษตร หรือโจทย์วิจัยที่เกิดขึ้น ทำไมต้องทำโครงงานนี้</li>
+            <li><strong>1.2 วัตถุประสงค์ของโครงงาน:</strong> ระบุให้ชัดเจนเป็นข้อๆ และสามารถวัดผลได้เชิงตัวเลขหรือสมรรถนะ</li>
+            <li><strong>1.3 ขอบเขตและข้อจำกัดของโครงงาน (Scope & Realistic Constraints):</strong> ระบุขอบเขตการทำงาน ขนาด กำลังผลิต รวมถึงข้อจำกัดในการออกแบบตามเกณฑ์ ABET เช่น ด้านเศรษฐศาสตร์ (งบประมาณ/ต้นทุน) ด้านความปลอดภัย ด้านสิ่งแวดล้อม ด้านความสามารถในการผลิต/ซ่อมบำรุง และบริบทการใช้งานของเกษตรกร</li>
+            <li><strong>1.4 ประโยชน์ที่คาดว่าจะได้รับ:</strong> ผลกระทบเชิงบวกต่อภาคการเกษตร สิ่งแวดล้อม สังคม หรือวิชาชีพเมื่อโครงงานนี้สำเร็จ</li>
+        </ul>
+
+        <h3 class="chapter-title" id="ch2">บทที่ 2: การตรวจเอกสารและวรรณกรรมที่เกี่ยวข้อง (Literature Review)</h3>
+        <ul>
+            <li><strong>2.1 ทฤษฎีพื้นฐานที่เกี่ยวข้อง:</strong> สรุปหลักการและกฎทางวิศวกรรมที่นำมาใช้เป็นฐานในการคิดคำนวณ</li>
+            <li><strong>2.2 งานวิจัยและสิ่งประดิษฐ์ที่เกี่ยวข้อง:</strong> สรุปเทคโนโลยี สิทธิบัตร หรือเครื่องจักรที่มีอยู่เดิม วิเคราะห์ข้อดี-ข้อจำกัด และจุดที่โครงงานนี้จะพัฒนาต่อยอดเพื่อแก้ปัญหาดังกล่าว</li>
+            <li><strong>2.3 มาตรฐานทางวิศวกรรมที่เกี่ยวข้อง (Engineering Standards):</strong> <span class="new-tag">เพิ่มใหม่ตามเกณฑ์ ABET</span> สืบค้นและสรุปมาตรฐานทางวิศวกรรมที่ใช้เป็นเกณฑ์อ้างอิงในการออกแบบ เลือกวัสดุ ความปลอดภัย หรือการทดสอบ เช่น มาตรฐานผลิตภัณฑ์อุตสาหกรรม (มอก. / TIS), มาตรฐานสินค้าเกษตร (มกษ.), ASABE Standards, ISO, ASTM, JIS, DIN, วสท. (มาตรฐานการติดตั้งทางไฟฟ้า), IEC หรือ AOAC</li>
+        </ul>
+
+        <h3 class="chapter-title" id="ch3">บทที่ 3: วิธีการดำเนินงานและการออกแบบทางวิศวกรรม (Engineering Design & Methodology)</h3>
+        <p><em>(บทนี้คือหัวใจสำคัญในการแสดง Engineering Design Process ของนิสิต ให้นิสิตเลือกเขียนอธิบายและแสดงรายการคำนวณเฉพาะหัวข้อที่เกี่ยวข้องกับโครงงานตนเอง โดยห้ามคัดลอกนิยามจากตำราเรียน แต่ต้องเขียนแสดงการประยุกต์ใช้กับโครงงานตนเองอย่างละเอียด พร้อมอ้างอิงมาตรฐานทางวิศวกรรมที่นำมาใช้)</em></p>
+        <ul>
+            <li><strong>3.1 แนวคิดและการเลือกรูปแบบการออกแบบ (Conceptual Design):</strong> การกำหนดข้อกำหนดในการออกแบบ (Design Criteria) ภายใต้ข้อจำกัดจริง (Realistic Constraints) และมาตรฐานที่เกี่ยวข้อง จากนั้นสร้างทางเลือกการออกแบบอย่างน้อย 2–3 รูปแบบ และใช้ตารางตัดสินใจ (Decision Matrix / Pugh Chart) เปรียบเทียบข้อดี-ข้อเสีย เพื่อตัดสินใจเลือกรูปแบบกลไกหรือระบบที่ดีที่สุดอย่างมีเหตุผลเชิงวิศวกรรม</li>
+            <li><strong>3.2 รายการคำนวณและการบูรณาการองค์ความรู้ (Engineering Calculations):</strong> (เลือกเฉพาะหมวดที่เกี่ยวข้อง)
+                <h4 class="sub-title">3.2.1 การออกแบบเชิงกล ระบบพลศาสตร์ และการสั่นสะเทือน</h4>
+                <ul>
+                    <li><strong>การออกแบบทางจลนศาสตร์ (Kinematic Design):</strong> วิเคราะห์และแสดงเส้นทางการเคลื่อนที่ (Locus) หรือรูปแบบการเคลื่อนที่ของกลไก อธิบายการคำนวณความสัมพันธ์ของการกระจัด ความเร็ว ความเร่ง และเวลา <span class="course-tag">วิชา: 02201311 ทฤษฎีของเครื่องจักรกลเกษตร</span></li>
+                    <li><strong>การออกแบบทางจลนพลศาสตร์และการสั่นสะเทือน:</strong> วิเคราะห์แรง โมเมนต์ โมเมนตัม และพลังงานที่เกิดขึ้นในระบบภายใต้ภาระงานสูงสุด รวมถึงการวิเคราะห์การสั่นสะเทือนจากต้นกำลัง และนำเสนอแนวทางหรืออุปกรณ์ลดแรงกระแทก/ลดการสั่นสะเทือน <span class="course-tag">วิชา: 02201311 ทฤษฎีฯ, 02201337 การสั่นสะเทือนสำหรับวิศวกรรมเกษตร</span></li>
+                </ul>
+
+                <h4 class="sub-title">3.2.2 การวิเคราะห์ความแข็งแรง การเลือกใช้วัสดุ และระบบต้นกำลัง</h4>
+                <ul>
+                    <li><strong>แผนภาพวัตถุอิสระ (FBD):</strong> แสดง FBD ของชิ้นส่วนหลักที่รับภาระ ระบุทิศทางของแรงและโมเมนต์ที่กระทำอย่างถูกต้องตามหลักกลศาสตร์ <span class="course-tag">วิชา: 02201312 การออกแบบเครื่องจักรกลเกษตร</span></li>
+                    <li><strong>ทฤษฎีการออกแบบชิ้นส่วน:</strong> อ้างอิงทฤษฎีความเสียหาย (Failure Theories) ที่ใช้กำหนดขนาด รูปร่าง และความหนา แสดงหลักคิดในการกำหนดค่าความปลอดภัย (Safety Factor) พร้อมแสดงการคำนวณทุกขั้นตอนจนได้ขนาดพร้อมผลิต <span class="course-tag">วิชา: 02201312 การออกแบบฯ</span></li>
+                    <li><strong>หลักการเลือกชนิดของวัสดุและมาตรฐาน:</strong> ระบุเกณฑ์และคุณสมบัติทางกลของวัสดุที่เลือกใช้ พร้อมอ้างอิงมาตรฐานวัสดุ (เช่น ASTM, JIS, มอก.) ให้เหมาะสมกับสภาพการทำงานจริงในภาคสนาม เช่น การทนแรงกระแทก การทนการกัดกร่อนจากความชื้น ปุ๋ย หรือสารเคมี <span class="course-tag">วิชา: 02201312 การออกแบบฯ, 02201412 เครื่องจักรกลเกษตร</span></li>
+                    <li><strong>ระบบส่งกำลังและต้นกำลัง:</strong> แสดงแผนภาพการถ่ายทอดกำลัง (Transmission Diagram) คำนวณและเลือกใช้อุปกรณ์มาตรฐาน (สายพาน, โซ่, เพลา, เพลา PTO ตามมาตรฐาน ASABE/ISO) พร้อมคำนวณหาขนาดกำลัง (Power Rating) เพื่อเลือกชนิดเครื่องยนต์หรือมอเตอร์ไฟฟ้าให้สอดคล้องกับภาระงาน <span class="course-tag">วิชา: 02201312 การออกแบบฯ, 02201411 รถแทรกเตอร์ฯ, 02201412 เครื่องจักรกลเกษตร</span></li>
+                </ul>
+
+                <h4 class="sub-title">3.2.3 การออกแบบระบบของไหล ระบบความร้อน และกระบวนการแปรรูป</h4>
+                <ul>
+                    <li><strong>ระบบของไหลและอุปกรณ์ลำเลียง:</strong> คำนวณอัตราการไหลและความดัน แสดงสมการการสูญเสียพลังงานในระบบท่อ (Friction/Minor Losses) การกำหนดขนาดท่อและอุปกรณ์ประกอบท่อ อธิบายการเลือกพัดลมหรือเครื่องสูบโดยอ้างอิงกราฟสมรรถนะ (Performance Curve) <span class="course-tag">วิชา: 02201471 พัดลม เครื่องสูบ และระบบการจ่าย, 02201372 วิศวกรรมการจัดการดินและน้ำ</span></li>
+                    <li><strong>ระบบกำลังของไหล:</strong> แสดงแผนภาพวงจรไฮดรอลิกส์หรือนิวเมติกส์ พร้อมคำนวณเลือกขนาดของกระบอกสูบ มอเตอร์ไฮดรอลิกส์ และลิ้นควบคุมต่างๆ <span class="course-tag">วิชา: 02201314 การควบคุมกำลังของไหลสำหรับวิศวกรรมเกษตร</span></li>
+                    <li><strong>ระบบความร้อนและการแปรรูป:</strong> คำนวณการถ่ายเทความร้อนและมวลสาร (Heat & Mass Transfer) ภาระการทำความเย็น (Cooling Load) การฉนวน และการเลือกอุปกรณ์ในระบบห้องเย็น รวมถึงการนำสมบัติทางกายภาพและเชิงกลของผลิตผลเกษตรมาใช้เป็นเกณฑ์ออกแบบเครื่องจักรแปรรูปหรือถังไซโล <span class="course-tag">วิชา: 02201321 การถ่ายเทความร้อนฯ, 02201429 การทำความเย็นฯ, 02201322 วิศวกรรมการแปรรูปฯ, 02201323 สมบัติทางกายภาพฯ</span></li>
+                </ul>
+
+                <h4 class="sub-title">3.2.4 ระบบควบคุม ไฟฟ้า อิเล็กทรอนิกส์ และระบบวัดคุม</h4>
+                <ul>
+                    <li><strong>การออกแบบระบบไฟฟ้า:</strong> คำนวณโหลดไฟฟ้ารวม เลือกขนาดสายไฟ อุปกรณ์ป้องกัน (Breaker/Fuse) และระบบสายดินตามมาตรฐาน วสท. / IEC ระบุระบบไฟฟ้าที่ใช้ (1 เฟส หรือ 3 เฟส) พร้อมแนบแผนผังวงจรไฟฟ้า <span class="course-tag">วิชา: 02201241 พื้นฐานทางไฟฟ้าฯ, 02201341 การใช้ไฟฟ้าสำหรับอุตสาหกรรมเกษตร</span></li>
+                    <li><strong>ระบบวัดคุมและระบบควบคุมอัตโนมัติ:</strong> ระบุเหตุผลเชิงวิศวกรรมในการเลือกใช้เซนเซอร์ เครื่องมือวัด และอุปกรณ์แปลงสัญญาณ แสดงแผนผังการเชื่อมต่อ (Schematic Diagram) ของระบบเซนเซอร์ ไมโครคอนโทรลเลอร์ และอุปกรณ์ขับกำลัง พร้อมอธิบายลอจิกการควบคุมผ่าน Flowchart <span class="course-tag">วิชา: 02201331 การวัดและเครื่องวัด, 02201341 การใช้ไฟฟ้าฯ</span></li>
+                </ul>
+
+                <h4 class="sub-title">3.2.5 องค์ความรู้เฉพาะทางอื่นๆ (ถ้ามี)</h4>
+                <ul>
+                    <li>หากโครงงานมีการประยุกต์ใช้องค์ความรู้เฉพาะทางนอกเหนือจากข้างต้น (เช่น การประมวลผลภาพ Image Processing/AI, ระบบสารสนเทศภูมิศาสตร์ GIS/โดรนสำรวจ, วิศวกรรมชีวภาพ ฯลฯ) ให้อธิบายหลักการ อัลกอริทึม หรือสมการทางวิศวกรรมที่ใช้ออกแบบระบบในหัวข้อนี้</li>
+                </ul>
+            </li>
+            <li><strong>3.3 แบบวิศวกรรมเพื่อการผลิต (Engineering Drawings):</strong> แนบภาพประกอบรวม (Assembly Drawing) ที่มีตารางรายการชิ้นส่วน (Bill of Materials: BOM) ที่สมบูรณ์ตามมาตรฐานการเขียนแบบวิศวกรรม <span class="course-tag">วิชา: 02201211 การใช้คอมพิวเตอร์ช่วยในการออกแบบทางวิศวกรรมเกษตร (CAD)</span> หรือแบบแปลนโครงสร้างอาคารเกษตร/Plant Layout <span class="course-tag">วิชา: 02201481 การออกแบบอาคารเกษตร</span></li>
+            <li><strong>3.4 ขั้นตอนการสร้างและประกอบตัวต้นแบบ:</strong> อธิบายกระบวนการและเทคนิคที่ใช้ในการสร้างโครงงานจริง</li>
+        </ul>
+
+        <h3 class="chapter-title" id="ch4">บทที่ 4: การทดสอบ ผลการทดลอง และการวิเคราะห์ทางสถิติ <span class="mandatory-tag">บทบังคับ (ABET SO 6)</span></h3>
+        <ul>
+            <li><strong>4.1 แผนการทดลองและตัวแปรที่ศึกษา (Design of Experiments):</strong> ระบุการกำหนดตัวแปรต้น ตัวแปรตาม ตัวแปรควบคุม และแผนการจัดสิ่งทดลองทางสถิติที่เลือกใช้ <span class="course-tag">วิชา: 02201332 สถิติและการประยุกต์สำหรับวิศวกรรมเกษตร</span></li>
+            <li><strong>4.2 วิธีการทดลอง มาตรฐานการทดสอบ และมาตรการความปลอดภัย:</strong> ระบุขั้นตอนการเดินเครื่องทดสอบเก็บข้อมูลอย่างเป็นระบบ อ้างอิงมาตรฐานการทดสอบที่เกี่ยวข้อง (เช่น มาตรฐานทดสอบเครื่องจักร ASABE/มอก. หรือวิธีวัดความชื้นมาตรฐาน AOAC) และระบุข้อควรระวังหรือมาตรการความปลอดภัย (Safety Protocols) ในการปฏิบัติงานกับต้นแบบอย่างเคร่งครัด <span class="course-tag">วิชา: 02201315 ปฏิบัติการวิศวกรรมเกษตร I, 02201324 ปฏิบัติการวิศวกรรมเกษตร II</span></li>
+            <li><strong>4.3 ผลการทดสอบและสมรรถนะของระบบ:</strong> แสดงข้อมูลดิบและผลการทดสอบในรูปแบบตารางและกราฟที่อ่านง่ายและชัดเจน</li>
+            <li><strong>4.4 การวิเคราะห์ผลทางสถิติและการอภิปรายผล:</strong> แสดงผลการวิเคราะห์ข้อมูลและการเปรียบเทียบสิ่งทดลองโดยใช้สถิติวิเคราะห์ (เช่น ANOVA, T-Test หรือสถิติประยุกต์อื่นๆ) เพื่อสรุปสมรรถนะของโครงงานอย่างมีนัยสำคัญทางสถิติ <span class="course-tag">วิชา: 02201332 สถิติและการประยุกต์ฯ</span></li>
+            <li><strong>4.5 การประเมินทางเศรษฐศาสตร์วิศวกรรมและการจัดการ:</strong>
+                <ul>
+                    <li>คำนวณและประเมินขีดความสามารถการทำงานของเครื่องจักรกลเกษตรต่อพื้นที่ (Field Capacity) และประสิทธิภาพการทำงาน (หรือความแม่นยำ/ประสิทธิภาพของระบบตามลักษณะงาน) <span class="course-tag">วิชา: 02201418 การจัดการต้นกำลังและเครื่องจักรกลเกษตร</span></li>
+                    <li>คำนวณต้นทุนทั้งหมด (Total Cost) โดยแยกแยะต้นทุนคงที่ (Fixed Cost) และต้นทุนผันแปร (Variable Cost) พร้อมแสดงการวิเคราะห์หาจุดคุ้มทุน (Break-even Point) หรือระยะเวลาคืนทุน เพื่อแสดงความคุ้มค่าในเชิงพาณิชย์และวิชาชีพ <span class="course-tag">วิชา: 02201418 การจัดการต้นกำลังฯ</span></li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3 class="chapter-title" id="ch5">บทที่ 5: สรุปผลและข้อเสนอแนะ (Conclusions and Recommendations)</h3>
+        <ul>
+            <li><strong>5.1 สรุปผลการดำเนินงาน:</strong> สรุปว่าผลลัพธ์และสมรรถนะที่ได้ ตอบโจทย์วัตถุประสงค์ที่ตั้งไว้ในบทที่ 1 หรือไม่ อย่างไร (สรุปเน้นเชิงตัวเลขและข้อเท็จจริงจากการทดลอง)</li>
+            <li><strong>5.2 ปัญหาและอุปสรรค:</strong> ข้อจำกัดหรือปัญหาที่พบระหว่างการออกแบบ การสร้าง และการทดลอง</li>
+            <li><strong>5.3 ข้อเสนอแนะเพื่อการพัฒนาต่อไป:</strong> แนวทางและไอเดียสำหรับนิสิตรุ่นถัดไปในการพัฒนาโครงงานนี้ต่อยอดในอนาคต</li>
+        </ul>
+
+        <h3 class="chapter-title" id="back-matter">ส่วนท้าย (Back Matter)</h3>
+        <ul>
+            <li><strong>บรรณานุกรม (References):</strong> รายการเอกสารอ้างอิงทั้งหมดตามรูปแบบมาตรฐาน (เช่น IEEE หรือ APA)</li>
+            <li><strong>ภาคผนวก (Appendices):</strong>
+                <ul>
+                    <li><strong>ภาคผนวก ก:</strong> แบบสั่งงานผลิต (Detail Drawings) ที่ระบุขนาด พิกัดความเผื่อ (Tolerance) สัญลักษณ์ผิว และชนิดวัสดุ</li>
+                    <li><strong>ภาคผนวก ข:</strong> ซอร์สโค้ดโปรแกรม (Source Code) สำหรับระบบอัตโนมัติหรือ IoT (ถ้ามี)</li>
+                    <li><strong>ภาคผนวก ค:</strong> คู่มือการใช้งานและการบำรุงรักษาเครื่องจักรอย่างปลอดภัย (Operation & Safety Manual)</li>
+                    <li><strong>ภาคผนวก ง:</strong> เอกสาร ABET Audit Checklist (ส่วนที่ 2 ของคู่มือนี้ที่ลงนามเรียบร้อยแล้ว)</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- PART 2 -->
+        <div class="page-break"></div>
+        <h2 class="part-title" id="part2">ส่วนที่ 2: ABET Audit Checklist (แบบตรวจสอบความสมบูรณ์ของรายงาน)</h2>
+        <p><strong>คำชี้แจง:</strong> ให้นิสิตเลือกทำเครื่องหมาย <span class="checkbox-mock">✓</span> และระบุเลขหน้า <strong>เฉพาะในหมวดความรู้ที่เกี่ยวข้องโดยตรงกับโครงงานของตนเอง</strong> (หมวดใดไม่ได้ใช้ให้ทำเครื่องหมายในช่อง "ไม่เกี่ยวข้อง (N/A)") ยกเว้น <strong>หมวดที่ 5 (มาตรฐานทางวิศวกรรมและข้อจำกัดการออกแบบ)</strong> และ <strong>หมวดที่ 7 (การทดลองและจัดการ)</strong> ซึ่งเป็นหัวข้อบังคับ จากนั้นให้อาจารย์ที่ปรึกษาตรวจสอบและลงนามรับรองเพื่อแนบใน <strong>ภาคผนวก ง</strong> ของเล่มรายงาน</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 24%;">หมวดความรู้และการบูรณาการ</th>
+                    <th style="width: 48%;">หัวข้อย่อยที่ต้องตรวจสอบ</th>
+                    <th style="width: 15%;">ตรวจสอบในเล่ม</th>
+                    <th style="width: 13%;">ไม่เกี่ยวข้อง<br>(N/A)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. พลศาสตร์และการสั่นสะเทือน</strong></td>
+                    <td>
+                        - กราฟความสัมพันธ์ทางจลนศาสตร์ (S-V-A-t)<br>
+                        - แผนภาพ/รายการคำนวณแรงและพลังงาน<br>
+                        - การวิเคราะห์และการลดการสั่นสะเทือน
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><span class="checkbox-mock"></span></td>
+                </tr>
+                <tr>
+                    <td><strong>2. ความแข็งแรงและต้นกำลัง</strong></td>
+                    <td>
+                        - Free Body Diagram (FBD) และสมการแรง<br>
+                        - การคำนวณทฤษฎีความเสียหาย & Safety Factor<br>
+                        - เกณฑ์การเลือกวัสดุใช้งานจริงในภาคสนาม (อ้างอิงมาตรฐาน)<br>
+                        - Transmission Diagram & การคำนวณส่งกำลัง<br>
+                        - รายการคำนวณโหลดและการเลือกขนาดต้นกำลัง
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><span class="checkbox-mock"></span></td>
+                </tr>
+                <tr>
+                    <td><strong>3. ของไหลและความร้อน</strong></td>
+                    <td>
+                        - สมการคำนวณ Loss ในท่อ & การเลือกปั๊ม/พัดลม<br>
+                        - กราฟ Performance Curve ที่ระบุจุดทำงานจริง<br>
+                        - วงจรไฮดรอลิกส์/นิวเมติกส์ & รายการคำนวณ<br>
+                        - รายการคำนวณ Cooling Load / Thermal Transfer<br>
+                        - การใช้สมบัติผลิตผลเกษตรในการกำหนด Criteria
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><span class="checkbox-mock"></span></td>
+                </tr>
+                <tr>
+                    <td><strong>4. ไฟฟ้าและระบบควบคุม</strong></td>
+                    <td>
+                        - แผนผังวงจรไฟฟ้าและการคำนวณโหลด/สายไฟ (ตามมาตรฐาน วสท./IEC)<br>
+                        - รายการเซนเซอร์และอุปกรณ์แปลงสัญญาณที่เลือกใช้<br>
+                        - ผังการต่อระบบ (Schematic) & Flowchart ควบคุม
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><span class="checkbox-mock"></span></td>
+                </tr>
+                <tr style="background-color: #e1f5fe;">
+                    <td><strong>5. มาตรฐานทางวิศวกรรมและข้อจำกัดการออกแบบ</strong><br><span class="mandatory-tag">บังคับทุกโครงงาน</span></td>
+                    <td>
+                        - ระบุข้อจำกัดที่สมจริง (Realistic Constraints) ในบทที่ 1 และ 3<br>
+                        - มีตารางเปรียบเทียบทางเลือกการออกแบบ (Decision Matrix)<br>
+                        - อ้างอิงมาตรฐานวิศวกรรมที่เกี่ยวข้อง (เช่น มอก., ASABE, ISO, ASTM, วสท., AOAC) ในการออกแบบ/เลือกวัสดุ/ทดสอบ
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><strong>(หัวข้อบังคับ)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>6. แบบวิศวกรรม</strong></td>
+                    <td>
+                        - Assembly Drawing พร้อมตาราง BOM สมบูรณ์<br>
+                        - Detail Drawing ระบุขนาด พิกัดความเผื่อ สัญลักษณ์ผิว<br>
+                        - แบบแปลนโครงสร้าง/Plant Layout (ถ้ามี)
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><span class="checkbox-mock"></span></td>
+                </tr>
+                <tr>
+                    <td><strong>อื่นๆ (ระบุหัวข้อ/รายวิชา)</strong><br><span class="other-input-line"></span></td>
+                    <td>
+                        - ระบุหลักการ/อัลกอริทึม/รายการคำนวณเฉพาะทางที่ใช้:<br>
+                        <span class="other-input-line"></span>
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><span class="checkbox-mock"></span></td>
+                </tr>
+                <tr style="background-color: #fff8e1;">
+                    <td><strong>7. การทดลองและจัดการ</strong><br><span class="mandatory-tag">บังคับทุกโครงงาน</span></td>
+                    <td>
+                        - ขั้นตอนการทดลอง มาตรฐานการทดสอบ และมาตรการความปลอดภัย (Safety Protocol)<br>
+                        - แผนการทดลอง (DOE) และผลการวิเคราะห์ทางสถิติ (Statistics)<br>
+                        - การคำนวณต้นทุนคงที่/ผันแปร และจุดคุ้มทุน (Break-even)
+                    </td>
+                    <td class="center"><span class="checkbox-mock"></span> หน้า <span class="page-input-line"></span></td>
+                    <td class="center"><strong>(หัวข้อบังคับ)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="signature-grid">
+            <div class="sig-box">
+                <p><strong>ลงชื่อ นิสิตผู้รับผิดชอบ:</strong> ...........................................................</p>
+                <p><strong>ชื่อ-สกุล:</strong> (.................................................................................)</p>
+                <p><strong>วันที่:</strong> ................ / ................ / ................</p>
+            </div>
+            <div class="sig-box">
+                <p><strong>ลงชื่อ อาจารย์ที่ปรึกษาตรวจรับรอง:</strong> ...........................................</p>
+                <p><strong>ชื่อ-สกุล:</strong> (.................................................................................)</p>
+                <p><strong>วันที่:</strong> ................ / ................ / ................</p>
+            </div>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="page-break"></div>
+        <h2 class="part-title" id="part3">ส่วนที่ 3: เกณฑ์การประเมินผลสัมฤทธิ์ตามมาตรฐาน ABET (Assessment Rubrics)</h2>
+        <p>คณะกรรมการสอบและอาจารย์ที่ปรึกษาจะใช้เกณฑ์การประเมินแบบ 4 ระดับ (1–4) ควบคู่กับตาราง <strong>ABET Audit Checklist (ส่วนที่ 2)</strong> เพื่อประเมินความสามารถของนิสิตตามผลลัพธ์การเรียนรู้ของหลักสูตร (Student Outcomes: SO 1–7) โดยนิสิตต้องผ่านเกณฑ์มาตรฐานที่ <strong>ระดับ 3 ขึ้นไป</strong></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">สมรรถนะที่ประเมิน<br>(ABET Student Outcome)</th>
+                    <th style="width: 20%;">4 (ดีเยี่ยม)<br>Exemplary</th>
+                    <th style="width: 20%;">3 (ดี / ผ่านเกณฑ์)<br>Satisfactory</th>
+                    <th style="width: 19%;">2 (ต้องปรับปรุง)<br>Developing</th>
+                    <th style="width: 19%;">1 (ไม่ผ่านเกณฑ์)<br>Unsatisfactory</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. การประยุกต์ใช้ความรู้และคำนวณทางวิศวกรรม</strong><br><em>(บทที่ 3.2)</em><br><span class="course-tag">วัดผล SO 1</span></td>
+                    <td>เลือกใช้ทฤษฎีที่เกี่ยวข้องครบทุกส่วนสำคัญ ตั้งสมมติฐานสมเหตุสมผล คำนวณถูกต้องทุกขั้นตอน และเชื่อมโยงผลสู่การกำหนดสเปกชิ้นงานได้ทั้งหมด</td>
+                    <td>เลือกใช้ทฤษฎีหลักได้ถูกต้อง คำนวณส่วนใหญ่ถูกต้อง (อาจมีจุดผิดเล็กน้อยที่ไม่กระทบความปลอดภัยหลัก) และนำไปใช้กำหนดสเปกได้</td>
+                    <td>เลือกใช้ทฤษฎีไม่ครบถ้วน ขาดการคำนวณส่วนสำคัญ หรือคำนวณโดยไม่แสดงที่มาของตัวแปร ทำให้การเลือกอุปกรณ์ขาดความน่าเชื่อถือ</td>
+                    <td>ไม่มีการคำนวณทางวิศวกรรม (ใช้วิธีลองผิดลองถูก) หรือคัดลอกสูตรจากตำรามาใส่โดยไม่ได้ประยุกต์ใช้กับงานจริง</td>
+                </tr>
+                <tr>
+                    <td><strong>2. กระบวนการออกแบบ มาตรฐานวิศวกรรม และแบบสั่งงาน</strong><br><em>(บทที่ 1.3, 2.3, 3.1, 3.3)</em><br><span class="course-tag">วัดผล SO 2 & Criterion 5</span></td>
+                    <td>ตั้ง Design Criteria ชัดเจน เปรียบเทียบทางเลือกอย่างเป็นระบบ คำนึงถึงข้อจำกัดจริงครบถ้วน <strong>อ้างอิงและประยุกต์ใช้มาตรฐานทางวิศวกรรม (เช่น มอก./ASABE/ISO/วสท.)</strong> ได้ถูกต้อง และเขียนแบบ Assembly/Detail Drawing พร้อม BOM สมบูรณ์</td>
+                    <td>มีการตั้งเกณฑ์และเปรียบเทียบทางเลือก อ้างอิงมาตรฐานวิศวกรรมที่เกี่ยวข้องได้ถูกต้อง ออกแบบชิ้นงานตอบโจทย์หลักได้ แบบวิศวกรรมและ BOM ถูกต้องตามมาตรฐาน</td>
+                    <td>ออกแบบโดยขาดการเปรียบเทียบทางเลือก ไม่คำนึงถึงข้อจำกัดหน้างาน ขาดการอ้างอิงมาตรฐานทางวิศวกรรม หรือแบบวิศวกรรมไม่สมบูรณ์ (ขาดขนาด/พิกัดความเผื่อ/BOM)</td>
+                    <td>ออกแบบตามความรู้สึก ขาดกระบวนการออกแบบทางวิศวกรรม ไม่อ้างอิงมาตรฐานใดๆ และไม่มีแบบสั่งงานผลิตที่นำไปสร้างจริงได้</td>
+                </tr>
+                <tr>
+                    <td><strong>3. การวางแผนการทดลองและการวิเคราะห์ทางสถิติ</strong><br><em>(บทที่ 4.1–4.4)</em><br><span class="course-tag">วัดผล SO 6</span></td>
+                    <td>กำหนดตัวแปรต้น-ตาม-ควบคุมชัดเจน ใช้แผนการทดลอง (DOE) และมาตรฐานการทดสอบที่เหมาะสม เก็บข้อมูลเป็นระบบ วิเคราะห์ทางสถิติ (ANOVA/T-test ฯลฯ) และแปลผลสมรรถนะได้อย่างถูกต้องลึกซึ้ง</td>
+                    <td>กำหนดตัวแปรและเก็บข้อมูลครบถ้วน ใช้สถิติวิเคราะห์เปรียบเทียบผลได้ถูกต้อง สรุปสมรรถนะของระบบได้ตรงตามวัตถุประสงค์</td>
+                    <td>วางแผนการทดลองไม่รัดกุม ตัวแปรควบคุมไม่นิ่ง หรือนำเสนอเฉพาะค่าเฉลี่ย/กราฟ โดยขาดการวิเคราะห์ความมีนัยสำคัญทางสถิติ</td>
+                    <td>ไม่มีการทดสอบสมรรถนะที่เป็นระบบ หรือข้อมูลการทดลองไม่น่าเชื่อถือ ไม่สามารถสรุปผลทางวิทยาศาสตร์ได้</td>
+                </tr>
+                <tr>
+                    <td><strong>4. ความปลอดภัย จริยธรรม และเศรษฐศาสตร์วิศวกรรม</strong><br><em>(บทที่ 1.4, 4.2, 4.5, ภาคผนวก ค)</em><br><span class="course-tag">วัดผล SO 4</span></td>
+                    <td>ระบุมาตรการความปลอดภัย (Safety Protocol) และคู่มือใช้งานอย่างเคร่งครัด วิเคราะห์ผลกระทบต่อสิ่งแวดล้อม/สังคม และคำนวณต้นทุนคงที่-ผันแปร พร้อมจุดคุ้มทุน (Break-even) ได้แม่นยำ</td>
+                    <td>มีมาตรการความปลอดภัยและคู่มือใช้งาน คำนวณต้นทุนและจุดคุ้มทุนได้ถูกต้องตามหลักเศรษฐศาสตร์วิศวกรรม</td>
+                    <td>ระบุมาตรการความปลอดภัยหรือคู่มือการใช้งานเพียงผิวเผิน หรือคำนวณต้นทุนไม่ครบถ้วน (เช่น ลืมคิดค่าเสื่อมราคาหรือต้นทุนผันแปร)</td>
+                    <td>ละเลยด้านความปลอดภัยในการปฏิบัติงาน ไม่มีการประเมินความคุ้มค่าทางเศรษฐศาสตร์ หรือมีพฤติกรรมคัดลอกผลงานผู้อื่น</td>
+                </tr>
+                <tr>
+                    <td><strong>5. การทบทวนวรรณกรรมและการเรียนรู้ด้วยตนเอง</strong><br><em>(บทที่ 2 และ บทที่ 5)</em><br><span class="course-tag">วัดผล SO 7</span></td>
+                    <td>สืบค้นและวิเคราะห์ข้อดี-ข้อจำกัดของงานวิจัย/สิทธิบัตร/มาตรฐานเดิมได้ลึกซึ้ง เพื่อนำมาต่อยอด และสรุปปัญหา/ข้อเสนอแนะเชิงวิศวกรรมเพื่อการพัฒนาต่อในอนาคตได้ชัดเจน</td>
+                    <td>ทบทวนวรรณกรรมที่เกี่ยวข้องได้ครอบคลุม แสดงจุดแตกต่างของโครงงานตนเอง และให้ข้อเสนอแนะในการพัฒนาต่อยอดได้สมเหตุสมผล</td>
+                    <td>ทบทวนวรรณกรรมแบบสรุปย่อโดยไม่ได้เชื่อมโยงกับโจทย์ออกแบบของตน ข้อเสนอแนะในบทที่ 5 กว้างเกินไป</td>
+                    <td>แทบไม่มีการสืบค้นข้อมูลหรือเทคโนโลยีเดิม ขาดการวิเคราะห์จุดเด่น-จุดด้อยของงานตนเอง</td>
+                </tr>
+                <tr>
+                    <td><strong>6. การเขียนรายงานทางวิชาการและการนำเสนอ</strong><br><em>(รูปเล่ม 5 บท และการสอบปากเปล่า)</em><br><span class="course-tag">วัดผล SO 3</span></td>
+                    <td>รูปเล่มสมบูรณ์ตามคู่มือ ภาษาวิชาการกระชับ บทคัดย่อมีตัวเลขชี้วัดครบ อ้างอิงถูกต้อง นำเสนอชัดเจน และตอบคำถามเชิงลึกของกรรมการได้อย่างแม่นยำ</td>
+                    <td>รูปเล่มครบถ้วนตามโครงสร้าง 5 บท สื่อสารประเด็นสำคัญได้เข้าใจง่าย ตอบคำถามหลักของกรรมการได้ถูกต้อง</td>
+                    <td>รูปเล่มขาดความเรียบร้อย การเรียบเรียงสับสน อ้างอิงไม่เป็นระบบ หรือตอบคำถามเชิงวิศวกรรมได้ไม่ชัดเจน</td>
+                    <td>รูปเล่มไม่สมบูรณ์ ขาดส่วนสำคัญหลายจุด ไม่สามารถอธิบายหลักการทำงานหรือตอบคำถามพื้นฐานในงานตนเองได้</td>
+                </tr>
+                <tr>
+                    <td><strong>7. การทำงานเป็นทีมและการบริหารโครงการ</strong><br><em>(ประเมินโดยอาจารย์ที่ปรึกษา)</em><br><span class="course-tag">วัดผล SO 5</span></td>
+                    <td>แบ่งหน้าที่รับผิดชอบชัดเจน ทำงานประสานกันอย่างมีประสิทธิภาพ บริหารเวลาและงบประมาณได้ตามแผนตลอดภาคเรียน</td>
+                    <td>แบ่งงานกันทำได้เหมาะสม ส่งงานตามกำหนดเวลาส่วนใหญ่ และร่วมกันแก้ปัญหาที่เกิดขึ้นได้</td>
+                    <td>การแบ่งงานไม่สมดุล เกิดความล่าช้าในบางขั้นตอน ต้องให้อาจารย์ที่ปรึกษาคอยกระตุ้นเป็นระยะ</td>
+                    <td>ขาดความรับผิดชอบ ไม่ปฏิบัติตามแผนงาน หรือมีความขัดแย้งในกลุ่มจนกระทบต่อความสำเร็จของโครงงาน</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- PART 4 -->
+        <div class="page-break"></div>
+        <h2 class="part-title" id="part4">ส่วนที่ 4: แบบฟอร์มบันทึกคะแนนการประเมินโครงงาน (สำหรับคณะกรรมการสอบ)</h2>
+        <p><strong>รหัสโครงงาน / ชื่อเรื่อง:</strong> ................................................................................................................................................<br>
+        <strong>รายชื่อนิสิต:</strong> 1. .................................................................................... 2. ....................................................................................</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 45%;">รายการประเมิน (อ้างอิงตามเกณฑ์ Rubric ส่วนที่ 3)</th>
+                    <th style="width: 15%;">ABET SO</th>
+                    <th style="width: 15%;">ค่าน้ำหนัก<br>(ตัวอย่าง %)</th>
+                    <th style="width: 25%;">ระดับคะแนนที่ได้<br>(1 – 4)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. การประยุกต์ใช้ความรู้และคำนวณทางวิศวกรรม (บทที่ 3.2)</td>
+                    <td class="center"><strong>SO 1</strong></td>
+                    <td class="center">25%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr>
+                    <td>2. กระบวนการออกแบบ มาตรฐานวิศวกรรม และแบบสั่งงาน (บทที่ 1.3, 2.3, 3.1, 3.3)</td>
+                    <td class="center"><strong>SO 2</strong></td>
+                    <td class="center">30%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr>
+                    <td>3. การวางแผนการทดลองและการวิเคราะห์ทางสถิติ (บทที่ 4.1–4.4)</td>
+                    <td class="center"><strong>SO 6</strong></td>
+                    <td class="center">15%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr>
+                    <td>4. ความปลอดภัย จริยธรรม และเศรษฐศาสตร์วิศวกรรม (บทที่ 1.4, 4.2, 4.5, ภาคผนวก ค)</td>
+                    <td class="center"><strong>SO 4</strong></td>
+                    <td class="center">10%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr>
+                    <td>5. การทบทวนวรรณกรรมและการเรียนรู้ด้วยตนเอง (บทที่ 2 และ บทที่ 5)</td>
+                    <td class="center"><strong>SO 7</strong></td>
+                    <td class="center">5%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr>
+                    <td>6. การเขียนรายงานทางวิชาการและการนำเสนอ (รูปเล่ม 5 บท และการสอบ)</td>
+                    <td class="center"><strong>SO 3</strong></td>
+                    <td class="center">10%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr>
+                    <td>7. การทำงานเป็นทีมและการบริหารโครงการ <em>(ประเมินโดยอาจารย์ที่ปรึกษา)</em></td>
+                    <td class="center"><strong>SO 5</strong></td>
+                    <td class="center">5%</td>
+                    <td class="center">[ 4 ] &nbsp; [ 3 ] &nbsp; [ 2 ] &nbsp; [ 1 ]</td>
+                </tr>
+                <tr style="background-color: var(--primary-light); font-weight: bold;">
+                    <td colspan="2" style="text-align: right;">รวมน้ำหนักคะแนนทั้งหมด:</td>
+                    <td class="center">100%</td>
+                    <td class="center">ผ่านเกณฑ์ ABET (≥ 3 ทุกข้อ): [ &nbsp; ] ผ่าน</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout" style="background-color: #f8f9fa; border-left-color: #6c757d;">
+            <span class="callout-title" style="color: #343a40;">ข้อเสนอแนะและรายการแก้ไขจากคณะกรรมการสอบ:</span>
+            ....................................................................................................................................................................................................................<br>
+            ....................................................................................................................................................................................................................<br>
+            ....................................................................................................................................................................................................................
+        </div>
+
+        <div class="signature-grid">
+            <div class="sig-box">
+                <p><strong>ลงชื่อ กรรมการสอบ / ประธานกรรมการ:</strong> ...........................................</p>
+                <p><strong>ชื่อ-สกุล:</strong> (.................................................................................)</p>
+                <p><strong>วันที่:</strong> ................ / ................ / ................</p>
+            </div>
+            <div class="sig-box">
+                <p><strong>ลงชื่อ อาจารย์ที่ปรึกษาโครงงาน:</strong> ...................................................</p>
+                <p><strong>ชื่อ-สกุล:</strong> (.................................................................................)</p>
+                <p><strong>วันที่:</strong> ................ / ................ / ................</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
