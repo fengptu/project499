@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการจัดทำ Capstone Project Poster (แนวทาง ABET)</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --accent-color: #eff6ff;
+            --warning-bg: #fef2f2;
+            --warning-border: #ef4444;
+            --warning-text: #991b1b;
+            --example-bg: #f0fdf4;
+            --example-border: #22c55e;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: "Sarabun", "Tahoma", "Leelawadee UI", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4b5563;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            background-color: var(--accent-color);
+            padding: 10px 15px;
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 4px;
+            margin-top: 35px;
+            font-size: 1.35rem;
+        }
+
+        h3 {
+            color: #374151;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .callout {
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .callout-info {
+            background-color: var(--accent-color);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .callout-warning {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            color: var(--warning-text);
+        }
+
+        .callout-example {
+            background-color: var(--example-bg);
+            border-left: 4px solid var(--example-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .checklist {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-top: 5px;
+            transform: scale(1.2);
+            accent-color: var(--secondary-color);
+        }
+
+        .status-pass {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .status-fail {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            h2 {
+                page-break-after: avoid;
+            }
+            table, .callout {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>คู่มือการจัดทำ Capstone Project Poster</h1>
+        <p class="subtitle">แนวทางการเขียนโปสเตอร์โครงงานวิศวกรรมตามแนวทาง ABET</p>
+    </header>
+
+    <div class="callout callout-info">
+        <strong>วัตถุประสงค์ของคู่มือ:</strong> อธิบายว่าหัวข้อแต่ละส่วนควรเขียนอะไร ใช้หลักฐานใด และเชื่อมโยงปัญหา วัตถุประสงค์ การออกแบบ การทดสอบ และผลลัพธ์เข้าด้วยกันอย่างไร<br>
+        <strong>ตัวอย่างประกอบ:</strong> เครื่องคัดแยกผลผลิตทางการเกษตรด้วยสายพานและ AI
+    </div>
+
+    <h3>วิธีใช้คู่มือนี้</h3>
+    <p>คู่มือนี้ใช้เป็นแนวทางให้นิสิตวางแผนและเขียนเนื้อหาโปสเตอร์โครงงานวิศวกรรม โดยตัวอย่างทั้งหมดเป็นตัวอย่างสมมติ นิสิตต้องปรับเนื้อหาให้ตรงกับโครงงานและข้อมูลที่เก็บได้จริง</p>
+
+    <div class="callout callout-warning">
+        <strong>ข้อสำคัญ:</strong> ตัวเลข เช่น ความแม่นยำ 92% หรืออัตราคัดแยก 105 ชิ้น/ชั่วโมง เป็นตัวเลขสมมติสำหรับสาธิตเท่านั้น ต้องแทนที่ด้วยผลจริง ห้ามรายงานค่าเป้าหมายหรือค่าตัวอย่างว่าเป็นผลการทดลองจริง
+    </div>
+
+    <h2>ภาพรวม 9 หัวข้อ</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 40%;">หัวข้อ</th>
+                <th style="width: 60%;">คำถามที่ต้องตอบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Problem Statement / Rationale / Motivation</strong></td>
+                <td>ปัญหาคืออะไร ทำไมต้องแก้ และใครได้รับผลกระทบ?</td>
+            </tr>
+            <tr>
+                <td><strong>2. Design Objectives</strong></td>
+                <td>ต้องการให้โครงงานบรรลุผลอะไร?</td>
+            </tr>
+            <tr>
+                <td><strong>3. Design Specifications (Success Criteria)</strong></td>
+                <td>จะวัดความสำเร็จด้วยตัวชี้วัดและค่าเป้าหมายใด?</td>
+            </tr>
+            <tr>
+                <td><strong>4. Design Constraints</strong></td>
+                <td>มีข้อจำกัดใดที่ส่งผลต่อการออกแบบ?</td>
+            </tr>
+            <tr>
+                <td><strong>5. Engineering Standards</strong></td>
+                <td>มาตรฐานใดเกี่ยวข้องและนำมาใช้อย่างไร?</td>
+            </tr>
+            <tr>
+                <td><strong>6. Design Approach / Methodology</strong></td>
+                <td>วิเคราะห์ ออกแบบ สร้าง และทดสอบอย่างไร?</td>
+            </tr>
+            <tr>
+                <td><strong>7. Design Deliverables / Results</strong></td>
+                <td>ส่งมอบอะไร และผลทดสอบจริงเป็นอย่างไร?</td>
+            </tr>
+            <tr>
+                <td><strong>8. Conclusions &amp; Recommendations</strong></td>
+                <td>บรรลุวัตถุประสงค์หรือไม่ และควรพัฒนาต่ออย่างไร?</td>
+            </tr>
+            <tr>
+                <td><strong>9. Key Courses Used in the Project</strong></td>
+                <td>ใช้ความรู้จากรายวิชาใดและนำไปใช้ทำอะไร?</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- หัวข้อที่ 1 -->
+    <h2>1. Problem Statement / Rationale / Motivation</h2>
+    <p><strong>ปัญหา ความจำเป็น เหตุผล และผู้มีส่วนได้ส่วนเสีย:</strong> อธิบายที่มาของโครงงาน โดยชี้ให้เห็นสถานการณ์ปัจจุบัน ปัญหาที่ต้องแก้ หลักฐานที่ยืนยันว่าปัญหามีอยู่จริง และเหตุผลว่าทำไมการแก้ปัญหานี้จึงมีความสำคัญ</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>Problem — ปัญหา:</strong> บรรยายปัญหาให้เฉพาะเจาะจง เช่น ใช้เวลานาน คัดแยกไม่สม่ำเสมอ เกิดของเสีย หรือมีความเสี่ยงต่อผู้ปฏิบัติงาน</li>
+        <li><strong>Evidence — หลักฐาน:</strong> ใช้ข้อมูลสำรวจ การวัดเวลา จำนวนของเสีย ภาพถ่าย การสัมภาษณ์ หรืองานวิจัยที่ตรวจสอบแหล่งที่มาได้</li>
+        <li><strong>Rationale / Motivation — เหตุผล:</strong> อธิบายว่าทำไมต้องแก้ปัญหา วิธีเดิมมีข้อจำกัดอะไร และโครงงานคาดว่าจะช่วยอะไร</li>
+        <li><strong>Stakeholders — ผู้มีส่วนได้ส่วนเสีย:</strong> ระบุผู้ใช้ ผู้ได้รับผลกระทบ ผู้ดูแลระบบ ผู้ซื้อ หรือชุมชนที่ได้รับประโยชน์</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        การคัดแยกผลผลิตด้วยแรงงานคนอาจใช้เวลานานและทำให้การจำแนกขนาดไม่สม่ำเสมอเมื่อปริมาณผลผลิตเพิ่มขึ้น โครงงานนี้จึงมุ่งพัฒนาต้นแบบสายพานร่วมกับ AI เพื่อช่วยจำแนกผลผลิตและประเมินความเป็นไปได้ของระบบคัดแยกกึ่งอัตโนมัติ<br><br>
+        <strong>ตัวอย่างผู้มีส่วนได้ส่วนเสีย:</strong> เกษตรกร ผู้ประกอบการคัดบรรจุ ผู้ปฏิบัติงาน ผู้ดูแลเครื่องจักร และผู้ซื้อผลผลิต
+    </div>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> หลีกเลี่ยงข้อความกว้าง ๆ เช่น “เกษตรกรมีปัญหา” โดยไม่มีรายละเอียดหรือหลักฐาน อย่าสร้างสถิติขึ้นเอง
+    </div>
+
+    <!-- หัวข้อที่ 2 -->
+    <h2>2. Design Objectives</h2>
+    <p><strong>วัตถุประสงค์การออกแบบที่ชัดเจนและประเมินได้:</strong> วัตถุประสงค์ต้องบอกผลลัพธ์ที่ต้องการ ไม่ใช่เพียงกิจกรรมที่ทำ ควรสัมพันธ์กับปัญหา มีขอบเขตเหมาะสม และสามารถตรวจสอบได้เมื่อจบโครงงาน</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>ใช้คำกริยาชัดเจน:</strong> เช่น Design, Develop, Fabricate, Analyze, Evaluate, Validate หรือ Optimize</li>
+        <li><strong>กำหนดขอบเขต:</strong> ระบุสิ่งที่จะออกแบบ เช่น โครงสร้าง กลไก ระบบควบคุม โมเดล AI หรือกระบวนการผลิต</li>
+        <li><strong>เชื่อมกับการประเมิน:</strong> วัตถุประสงค์แต่ละข้อควรมีตัวชี้วัดหรือหลักฐานรองรับ</li>
+        <li><strong>จำนวนข้อ:</strong> โดยทั่วไป 3–4 ข้อ ขึ้นกับขอบเขตและความซับซ้อนของโครงงาน</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong>
+        <ol>
+            <li>ออกแบบและสร้างต้นแบบเครื่องคัดแยกผลผลิตแบบสายพาน</li>
+            <li>พัฒนาโมเดล AI เพื่อจำแนกผลผลิตเป็น 3 ระดับขนาด</li>
+            <li>ประเมินความแม่นยำและอัตราการคัดแยก</li>
+            <li>ประเมินสมรรถนะ ความปลอดภัย และต้นทุนของต้นแบบ</li>
+        </ol>
+    </div>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> ไม่ควรเขียนเพียง “เพื่อศึกษา AI” หรือ “เพื่อเรียนรู้การออกแบบ” เพราะไม่ระบุผลลัพธ์ที่ชัดเจน
+    </div>
+
+    <!-- หัวข้อที่ 3 -->
+    <h2>3. Design Specifications (Success Criteria)</h2>
+    <p><strong>ตัวชี้วัด ค่าเป้าหมาย และวิธีตรวจสอบความสำเร็จ:</strong> ข้อกำหนดการออกแบบแปลงความต้องการให้เป็นสิ่งที่วัดได้ ควรระบุตัวชี้วัด (Metric) ค่าเป้าหมาย (Target) วิธีตรวจสอบ (Verification Method) และเงื่อนไขการทดสอบอย่างชัดเจน</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>Metric — ตัวชี้วัด:</strong> สิ่งที่จะวัด เช่น ความแม่นยำ อัตราการผลิต กำลังไฟฟ้า ขนาด น้ำหนัก ต้นทุน หรือความปลอดภัย</li>
+        <li><strong>Target — ค่าเป้าหมาย:</strong> ระบุค่าและหน่วย เช่น ≥ 90%, ≤ 50 W หรือ ≤ 30,000 บาท</li>
+        <li><strong>Verification — วิธีตรวจสอบ:</strong> ระบุวิธีวัด คำนวณ ทดลอง หรือวิเคราะห์ เช่น วัดด้วยเครื่องมือ นับจำนวนต่อเวลา หรือคำนวณต้นทุน</li>
+        <li><strong>Test conditions — เงื่อนไขทดสอบ:</strong> ระบุจำนวนตัวอย่าง ชนิดผลผลิต ความเร็วสายพาน สภาพแสง และวิธีแบ่งข้อมูลสำหรับ AI</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        เป้าหมายสมมติ: ความแม่นยำ AI ≥ 90% โดยทดสอบกับชุดข้อมูลที่ไม่ใช้ฝึกโมเดล; อัตราคัดแยก ≥ 100 ชิ้น/ชั่วโมง; กำลังไฟฟ้า ≤ 50 W; ต้นทุนต้นแบบ ≤ 30,000 บาท
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ตัวชี้วัด</th>
+                <th>ค่าเป้าหมายสมมติ</th>
+                <th>วิธีตรวจสอบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ความแม่นยำ AI</td>
+                <td>≥ 90%</td>
+                <td>ทดสอบด้วยชุดข้อมูลที่ไม่ใช้ฝึกโมเดล</td>
+            </tr>
+            <tr>
+                <td>อัตราคัดแยก</td>
+                <td>≥ 100 ชิ้น/ชั่วโมง</td>
+                <td>นับจำนวนชิ้นต่อเวลาที่กำหนด</td>
+            </tr>
+            <tr>
+                <td>กำลังไฟฟ้า</td>
+                <td>≤ 50 W</td>
+                <td>วัดขณะระบบทำงาน</td>
+            </tr>
+            <tr>
+                <td>ต้นทุน</td>
+                <td>≤ 30,000 บาท</td>
+                <td>ตรวจรายการวัสดุและค่าใช้จ่าย</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> หลีกเลี่ยงคำว่า “ทำงานดี” หรือ “แม่นยำสูง” โดยไม่มีตัวชี้วัด และห้ามนำค่าเป้าหมายไปแสดงเป็นผลทดลองจริง
+    </div>
+
+    <!-- หัวข้อที่ 4 -->
+    <h2>4. Design Constraints (Technical &amp; Non-technical)</h2>
+    <p><strong>ข้อจำกัดด้านเทคนิคและข้อจำกัดอื่นที่ส่งผลต่อการตัดสินใจ:</strong> ข้อจำกัดคือเงื่อนไขที่ทำให้ทางเลือกในการออกแบบมีขอบเขต ควรระบุข้อจำกัดสำคัญและอธิบายผลต่อการเลือกแนวคิด วัสดุ อุปกรณ์ หรือวิธีดำเนินงาน</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>Technical — ด้านเทคนิค:</strong> พื้นที่ติดตั้ง กำลังมอเตอร์ ความแข็งแรงวัสดุ ความแม่นยำเซนเซอร์ ความเร็วประมวลผล และความทนทาน</li>
+        <li><strong>Non-technical — ด้านอื่น:</strong> งบประมาณ เวลา ทักษะผู้ใช้ การบำรุงรักษา สิ่งแวดล้อม จริยธรรม และข้อกำหนดทางกฎหมาย</li>
+        <li><strong>Trade-off — การแลกเปลี่ยน:</strong> อธิบายการแลกเปลี่ยน เช่น เลือกกล้องราคาต่ำลงแต่ต้องควบคุมแสงให้สม่ำเสมอมากขึ้น</li>
+        <li><strong>Prioritization — การจัดลำดับ:</strong> เน้นข้อจำกัดที่มีผลต่อการตัดสินใจจริง ไม่จำเป็นต้องใส่รายการทั่วไปทุกข้อ</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        งบประมาณจำกัดทำให้ต้องเลือกมอเตอร์และกล้องให้เหมาะสม พื้นที่ติดตั้งจำกัดทำให้ต้องลดขนาดโครงสร้าง และชิ้นส่วนเคลื่อนที่ทำให้ต้องพิจารณาจุดหนีบ ฝาครอบ และระบบหยุดเครื่องอย่างปลอดภัย
+    </div>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> อย่าเพียงลิสต์ข้อจำกัดโดยไม่บอกว่าข้อจำกัดนั้นมีผลต่อการออกแบบอย่างไร
+    </div>
+
+    <!-- หัวข้อที่ 5 -->
+    <h2>5. Engineering Standards</h2>
+    <p><strong>มาตรฐานและข้อกำหนดที่เกี่ยวข้องกับงานออกแบบ:</strong> ระบุมาตรฐานหรือข้อกำหนดที่เกี่ยวข้องกับเครื่องจักร แบบเขียน วัสดุ ระบบไฟฟ้า การทดสอบ หรือความปลอดภัย พร้อมอธิบายว่าส่วนใดของโครงงานนำมาตรฐานไปใช้และมีหลักฐานใดแสดงการปฏิบัติตาม</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>เลือกให้ตรงงาน:</strong> พิจารณาประเภทอุปกรณ์ ความเสี่ยง และลักษณะการใช้งานจริง</li>
+        <li><strong>ตรวจสอบแหล่งที่มา:</strong> ยืนยันชื่อ หมายเลข ฉบับปี และขอบเขตจากหน่วยงานเจ้าของมาตรฐาน</li>
+        <li><strong>ระบุการประยุกต์ใช้:</strong> เชื่อมมาตรฐานกับแบบ CAD การประเมินความเสี่ยง วงจรไฟฟ้า หรือวิธีทดสอบ</li>
+        <li><strong>ใช้ถ้อยคำให้ถูกต้อง:</strong> แยกการพิจารณา การนำมาใช้ การตรวจสอบ และการได้รับการรับรอง</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        จัดทำตารางแสดงข้อกำหนดด้านความปลอดภัยที่เกี่ยวข้องกับสายพาน มาตรฐานการเขียนแบบชิ้นส่วน และข้อกำหนดไฟฟ้าของวงจรควบคุม พร้อมหลักฐาน เช่น checklist แบบวงจร หรือผลประเมินความเสี่ยง
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ด้านที่เกี่ยวข้อง</th>
+                <th>หลักฐานที่อาจใช้</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ความปลอดภัยเครื่องจักร</td>
+                <td>การประเมินความเสี่ยงและรายการตรวจสอบ</td>
+            </tr>
+            <tr>
+                <td>แบบเขียนทางวิศวกรรม</td>
+                <td>แบบชิ้นส่วน แบบประกอบ และมิติที่จำเป็น</td>
+            </tr>
+            <tr>
+                <td>ระบบไฟฟ้าและควบคุม</td>
+                <td>แผนผังวงจรและบันทึกการตรวจสอบ</td>
+            </tr>
+            <tr>
+                <td>วิธีทดสอบ</td>
+                <td>แผนทดลอง ข้อมูลดิบ และผลประเมิน</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> อย่าใส่ชื่อมาตรฐานเพื่อความสวยงาม และอย่าอ้างว่าผ่านมาตรฐานหรือได้รับการรับรองหากไม่มีหลักฐาน
+    </div>
+
+    <!-- หัวข้อที่ 6 -->
+    <h2>6. Design Approach / Methodology</h2>
+    <p><strong>กระบวนการวิเคราะห์ ออกแบบ สร้างต้นแบบ และทดสอบ:</strong> อธิบายลำดับการดำเนินงาน วิธีวิเคราะห์ เครื่องมือ และเหตุผลในการเลือกแนวทาง ควรนำเสนอเป็นแผนภาพลำดับงาน (Flowchart) ในโปสเตอร์เพื่อให้ผู้อ่านเข้าใจได้รวดเร็ว</p>
+    <h3>แนวทางการเขียน</h3>
+    <ol>
+        <li><strong>Define requirements:</strong> ศึกษาปัญหาและความต้องการผู้ใช้ แล้วกำหนดข้อกำหนดและเกณฑ์ความสำเร็จ</li>
+        <li><strong>Research &amp; concept generation:</strong> ทบทวนข้อมูล สร้างแนวคิดหลายทางเลือก และเปรียบเทียบข้อดีข้อเสีย</li>
+        <li><strong>Engineering analysis:</strong> คำนวณแรง กำลัง ความเร็ว ต้นทุน หรือจำลองระบบตามความเหมาะสม</li>
+        <li><strong>Detailed design:</strong> สร้าง CAD เลือกวัสดุและชิ้นส่วน ออกแบบวงจรหรือระบบควบคุม</li>
+        <li><strong>Prototype / fabrication:</strong> ผลิต ประกอบ ติดตั้งอุปกรณ์ และพัฒนาโปรแกรม</li>
+        <li><strong>Test &amp; validate:</strong> ทดลองตามแผน บันทึกข้อมูล และเปรียบเทียบกับเกณฑ์ความสำเร็จ</li>
+        <li><strong>Improve &amp; finalize:</strong> วิเคราะห์ข้อผิดพลาด ปรับปรุง และจัดทำเอกสารส่งมอบ</li>
+    </ol>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        ศึกษาความต้องการ → ออกแบบโครงสร้างสายพานด้วย CAD และพัฒนาโมเดล AI → ประกอบต้นแบบ → เชื่อมต่อกล้องและระบบควบคุม → ทดสอบความแม่นยำและอัตราคัดแยก → วิเคราะห์ข้อผิดพลาดและปรับปรุง
+    </div>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> อย่าเขียนเพียง “ค้นคว้า ออกแบบ สร้าง ทดสอบ” โดยไม่ระบุวิธี เครื่องมือ หรือข้อมูลที่จะเก็บ
+    </div>
+
+    <!-- หัวข้อที่ 7 -->
+    <h2>7. Design Deliverables / Results</h2>
+    <p><strong>ผลงานที่ส่งมอบและผลการทดสอบ:</strong> แยกสิ่งที่สร้างหรือส่งมอบ (Deliverables) ออกจากผลที่วัดได้ (Results) เพื่อให้เห็นทั้งผลงานของทีมและหลักฐานว่าสมรรถนะเป็นไปตามเป้าหมายหรือไม่</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>Deliverables — ผลงานส่งมอบ:</strong> แบบ CAD แบบผลิต แบบประกอบ BOM ต้นแบบ วงจร โปรแกรม โมเดล AI คู่มือ และชุดข้อมูล</li>
+        <li><strong>Results — ผลการทดสอบ:</strong> ความแม่นยำ อัตราการทำงาน กำลังไฟฟ้า ต้นทุน ความคลาดเคลื่อน หรือความทนทาน</li>
+        <li><strong>Evidence — หลักฐาน:</strong> ใช้ภาพถ่ายจริง กราฟ ตาราง และข้อมูลที่ตรวจสอบย้อนกลับได้</li>
+        <li><strong>Fair reporting — รายงานอย่างตรงไปตรงมา:</strong> ระบุหน่วย จำนวนตัวอย่าง เงื่อนไขทดลอง และรายงานผลที่ไม่ผ่านเป้าหมายตามจริง</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        ตารางสมมติ: ความแม่นยำเป้าหมาย ≥ 90%, ผล 92%; อัตราคัดแยกเป้าหมาย ≥ 100 ชิ้น/ชั่วโมง, ผล 105 ชิ้น/ชั่วโมง; กำลังไฟฟ้าเป้าหมาย ≤ 50 W, ผล 48 W; ต้นทุนเป้าหมาย ≤ 30,000 บาท, ผล 31,000 บาท จึงไม่ผ่านเกณฑ์ต้นทุน
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ตัวชี้วัด</th>
+                <th>เป้าหมาย</th>
+                <th>ผลจริงสมมติ</th>
+                <th>สถานะ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ความแม่นยำ AI</td>
+                <td>≥ 90%</td>
+                <td>92%</td>
+                <td><span class="status-pass">ผ่าน</span></td>
+            </tr>
+            <tr>
+                <td>อัตราคัดแยก</td>
+                <td>≥ 100 ชิ้น/ชม.</td>
+                <td>105 ชิ้น/ชม.</td>
+                <td><span class="status-pass">ผ่าน</span></td>
+            </tr>
+            <tr>
+                <td>กำลังไฟฟ้า</td>
+                <td>≤ 50 W</td>
+                <td>48 W</td>
+                <td><span class="status-pass">ผ่าน</span></td>
+            </tr>
+            <tr>
+                <td>ต้นทุน</td>
+                <td>≤ 30,000 บาท</td>
+                <td>31,000 บาท</td>
+                <td><span class="status-fail">ไม่ผ่าน</span></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> ห้ามสร้างตัวเลขผลทดสอบขึ้นเอง หากยังไม่ได้ทดสอบให้ระบุว่าเป็นเป้าหมาย ผลจำลอง หรือผลเบื้องต้น
+    </div>
+
+    <!-- หัวข้อที่ 8 -->
+    <h2>8. Conclusions &amp; Recommendations</h2>
+    <p><strong>สรุปผล ข้อจำกัด และข้อเสนอแนะ:</strong> สรุปว่าวัตถุประสงค์แต่ละข้อบรรลุหรือไม่โดยอ้างอิงผลจริง ระบุข้อจำกัดของการทดสอบ และเสนอแนวทางพัฒนาที่สัมพันธ์กับปัญหาหรือผลที่พบ</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>Conclusions — สรุปผล:</strong> สรุปสิ่งที่สร้าง ผลทดสอบสำคัญ และวัตถุประสงค์ที่บรรลุ</li>
+        <li><strong>Limitations — ข้อจำกัด:</strong> ระบุจำนวนตัวอย่าง สภาพแวดล้อม ระยะเวลาทดสอบ และสิ่งที่ยังไม่ได้ทดสอบ</li>
+        <li><strong>Recommendations — ข้อเสนอแนะ:</strong> เสนอการปรับปรุงหรือการทดลองต่อยอดที่ทำได้จริง</li>
+        <li><strong>Evidence-based — ใช้หลักฐาน:</strong> ทุกข้อสรุปต้องมีข้อมูลรองรับ และไม่กล่าวอ้างเกินกว่าผลที่ได้</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        ต้นแบบมีความแม่นยำ 92% และอัตราคัดแยก 105 ชิ้น/ชั่วโมงภายใต้เงื่อนไขทดสอบ จึงผ่านเป้าหมายสองรายการ แต่ต้นทุนสูงกว่าเป้าหมาย ควรลดต้นทุนและทดสอบในสภาพแวดล้อมจริงก่อนพิจารณาใช้งาน
+    </div>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> อย่าสรุปว่า “พร้อมใช้งานจริง” หากทดสอบเพียงในห้องทดลองหรือยังไม่มีการประเมินความปลอดภัย
+    </div>
+
+    <!-- หัวข้อที่ 9 -->
+    <h2>9. Key Courses Used in the Project</h2>
+    <p><strong>รายวิชาที่นำความรู้มาประยุกต์ใช้:</strong> แสดงความเชื่อมโยงระหว่างรายวิชา ความรู้ทางวิศวกรรม การนำไปใช้ และหลักฐานในโครงงาน ไม่ใช่เพียงใส่รายชื่อวิชาไว้ท้ายโปสเตอร์</p>
+    <h3>แนวทางการเขียน</h3>
+    <ul>
+        <li><strong>เลือกวิชาที่มีบทบาทจริง:</strong> เช่น กลศาสตร์ การออกแบบเครื่องจักร CAD ไฟฟ้าและควบคุม การเขียนโปรแกรม AI หรือการทดลอง</li>
+        <li><strong>อธิบายการประยุกต์:</strong> ระบุแนวคิดหรือวิธีคำนวณที่นำมาใช้กับส่วนใดของระบบ</li>
+        <li><strong>แสดงหลักฐาน:</strong> เช่น แบบ CAD รายการคำนวณ วงจร ผลวิเคราะห์ข้อมูล หรือรายงานทดลอง</li>
+        <li><strong>รักษาความถูกต้อง:</strong> ใช้รหัสและชื่อวิชาตามหลักสูตรจริง เลือกเฉพาะวิชาที่เกี่ยวข้อง</li>
+    </ul>
+    <div class="callout callout-example">
+        <strong>ตัวอย่างประกอบ (ปรับให้ตรงกับโครงงานจริง):</strong><br>
+        <strong>Engineering Drawing / CAD</strong> — สร้างแบบจำลอง 3D และแบบประกอบ; <strong>Machine Design</strong> — วิเคราะห์แรงและเลือกมอเตอร์; <strong>Programming / AI</strong> — พัฒนาโมเดลจำแนกและประเมินผลด้วยชุดทดสอบ
+    </div>
+    <div class="callout callout-warning">
+        <strong>ข้อควรระวัง:</strong> อย่าเขียนเพียงชื่อวิชาโดยไม่บอกว่านำความรู้มาใช้ทำอะไร และอย่าใช้รหัสหรือชื่อรายวิชาที่ไม่ตรงกับหลักสูตร
+    </div>
+
+    <!-- หัวข้อที่ 10 -->
+    <h2>10. การเชื่อมโยงทั้ง 9 หัวข้อให้เป็นเรื่องเดียวกัน</h2>
+    <p>โปสเตอร์ที่ดีควรเล่าเรื่องต่อเนื่องจากปัญหาไปสู่หลักฐานของผลลัพธ์ โดยทุกส่วนต้องสอดคล้องกัน หากเปลี่ยนวัตถุประสงค์ ควรทบทวนตัวชี้วัด วิธีทดสอบ และบทสรุปด้วย</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 30%;">ส่วน</th>
+                <th style="width: 70%;">ความเชื่อมโยงที่ควรเห็น</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Problem Statement</strong></td>
+                <td>อธิบายปัญหาและผลกระทบที่ต้องแก้</td>
+            </tr>
+            <tr>
+                <td><strong>Design Objectives</strong></td>
+                <td>กำหนดผลลัพธ์ที่ต้องการให้เกิด</td>
+            </tr>
+            <tr>
+                <td><strong>Specifications</strong></td>
+                <td>แปลงวัตถุประสงค์เป็นตัวชี้วัดและค่าเป้าหมาย</td>
+            </tr>
+            <tr>
+                <td><strong>Constraints</strong></td>
+                <td>แสดงเงื่อนไขที่ส่งผลต่อการตัดสินใจ</td>
+            </tr>
+            <tr>
+                <td><strong>Engineering Standards</strong></td>
+                <td>กำหนดข้อกำหนดที่เกี่ยวข้องกับการออกแบบและทดสอบ</td>
+            </tr>
+            <tr>
+                <td><strong>Methodology</strong></td>
+                <td>แสดงขั้นตอนที่ใช้สร้างหลักฐาน</td>
+            </tr>
+            <tr>
+                <td><strong>Results</strong></td>
+                <td>เปรียบเทียบผลจริงกับค่าเป้าหมาย</td>
+            </tr>
+            <tr>
+                <td><strong>Conclusions</strong></td>
+                <td>สรุปตามหลักฐาน พร้อมระบุข้อจำกัด</td>
+            </tr>
+            <tr>
+                <td><strong>Key Courses</strong></td>
+                <td>แสดงการบูรณาการความรู้จากรายวิชา</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="callout callout-info">
+        <strong>หลักการสำคัญ:</strong> ผู้อ่านควรตอบได้ว่า ปัญหาคืออะไร ออกแบบอย่างไร ตัดสินใจด้วยเหตุผลทางวิศวกรรมอย่างไร และมีหลักฐานอะไรยืนยันว่าผลงานทำได้ตามเป้าหมาย
+    </div>
+
+    <!-- หัวข้อที่ 11 -->
+    <h2>11. Checklist ก่อนส่งโปสเตอร์</h2>
+    <ul class="checklist">
+        <li><input type="checkbox"> <span>ชื่อโครงงาน รายชื่อสมาชิก รหัสนิสิต และอาจารย์ที่ปรึกษาถูกต้อง</span></li>
+        <li><input type="checkbox"> <span>Problem Statement ระบุปัญหาเฉพาะเจาะจงและมีข้อมูลสนับสนุน</span></li>
+        <li><input type="checkbox"> <span>Design Objectives ระบุผลลัพธ์ชัดเจนและประเมินได้</span></li>
+        <li><input type="checkbox"> <span>Design Specifications มีตัวชี้วัด ค่าเป้าหมาย หน่วย และวิธีตรวจสอบ</span></li>
+        <li><input type="checkbox"> <span>Design Constraints แสดงข้อจำกัดที่มีผลต่อการออกแบบ</span></li>
+        <li><input type="checkbox"> <span>Engineering Standards อ้างอิงมาตรฐานที่ตรวจสอบชื่อและขอบเขตแล้ว</span></li>
+        <li><input type="checkbox"> <span>Methodology แสดงขั้นตอนและเครื่องมือที่ใช้จริง</span></li>
+        <li><input type="checkbox"> <span>Deliverables แสดงผลงานจริง และ Results มีข้อมูล/กราฟ/ตารางรองรับ</span></li>
+        <li><input type="checkbox"> <span>Conclusions ตอบวัตถุประสงค์และไม่กล่าวอ้างเกินหลักฐาน</span></li>
+        <li><input type="checkbox"> <span>Key Courses ระบุวิชาและการประยุกต์ใช้ความรู้ที่ชัดเจน</span></li>
+        <li><input type="checkbox"> <span>รูปภาพ กราฟ ตาราง และหน่วยอ่านได้เมื่อพิมพ์โปสเตอร์</span></li>
+        <li><input type="checkbox"> <span>อ้างอิงแหล่งข้อมูลและภาพที่นำมาใช้</span></li>
+        <li><input type="checkbox"> <span>ตรวจสอบการสะกดภาษาอังกฤษและความสม่ำเสมอของรูปแบบ</span></li>
+        <li><input type="checkbox"> <span>ข้อมูลตัวอย่าง/ตัวเลขสมมติถูกแทนด้วยข้อมูลจริงก่อนส่ง</span></li>
+    </ul>
+
+    <!-- หัวข้อที่ 12 -->
+    <h2>12. ข้อแนะนำสำหรับการจัดวางบนโปสเตอร์แนวตั้ง</h2>
+    <ul>
+        <li><strong>ส่วนหัว:</strong> ชื่อโครงงาน ชื่อสมาชิก อาจารย์ที่ปรึกษา สาขา/ภาควิชา และตราสถาบันตามข้อกำหนดของหน่วยงาน</li>
+        <li><strong>แถวบน:</strong> Problem Statement และ Design Objectives</li>
+        <li><strong>ช่วงกลาง:</strong> Design Specifications, Design Constraints, Engineering Standards และ Methodology</li>
+        <li><strong>ช่วงล่าง:</strong> Deliverables / Results, Conclusions / Recommendations และ Key Courses</li>
+        <li><strong>การใช้ภาพ:</strong> ใช้ภาพต้นแบบจริง ภาพ CAD และกราฟผลทดลองที่อ่านได้ หลีกเลี่ยงภาพตกแต่งที่ไม่ช่วยอธิบายงาน</li>
+        <li><strong>ความกระชับ:</strong> โปสเตอร์ใช้ข้อความย่อและ bullet points ส่วนคำอธิบายยาวใช้คู่มือนี้หรือรายงานฉบับเต็ม</li>
+        <li><strong>สีและตัวอักษร:</strong> ใช้สีหลัก 2–3 สี มีความต่างของสีชัดเจน และจัดลำดับหัวข้อให้เห็นได้จากระยะไกล</li>
+    </ul>
+
+    <footer>
+        <strong>หมายเหตุเกี่ยวกับ ABET:</strong> โครงสร้างนี้ออกแบบให้สนับสนุนการสื่อสารกระบวนการออกแบบทางวิศวกรรม ได้แก่ การกำหนดปัญหา ความต้องการ ข้อจำกัด มาตรฐาน การวิเคราะห์ การทดสอบ และการใช้หลักฐานตัดสินผล อย่างไรก็ตาม การใช้หัวข้อในโปสเตอร์เพียงอย่างเดียวไม่ได้ยืนยันการปฏิบัติตามเกณฑ์ ABET หลักสูตรและผู้สอนควรเชื่อมโยงงานกับ Student Outcomes ที่ใช้จริง เกณฑ์ประเมิน (rubrics) และหลักฐานการประเมินของรายวิชา
+    </footer>
+</div>
+
+</body>
+</html>
